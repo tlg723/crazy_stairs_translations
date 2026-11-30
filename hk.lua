@@ -317,7 +317,7 @@ module.gui.questions = {
 	--"Are you sure you want to join the race? You will be teleported to the bottom of the tower."
 	["raceconfirm"] = "你係咪想加入比賽? 你會被傳送到去座塔嘅最底.",
 	-- "Do you want to reset your record %s time in the %s?", --1st %s is alignment, 2nd is tower
-	["reset"] = "你係咪想重設 %s %s 嘅時間紀錄"
+	["reset"] = "你係咪想重設 %s %s 嘅時間紀錄",
 
 	--new
 	--Do you want to gift %s Game Pass to another player?
