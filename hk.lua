@@ -1197,7 +1197,7 @@ module.gui.ranks = {
 	--none
 	--You have not chosen an alignment
 	["none_1"] = "你未揀 Alignment!",
-	--To cast a spell, you must pick a class
+	--To cast a spell, you must pick a Alignment
 	["none_2"] = "你一定要揀一個 Alignment 先可以用咒語!",
 
 	--NEW
@@ -1556,13 +1556,13 @@ module.gui.gameover = {}
 module.gui.gameover.results = {
 
 	--Your Alignment
-	["class"] = "ALIGNMENT",
+	-- ["class"] = "ALIGNMENT",
 	--Your Climb Time
 	["time"] = "攀爬時間",
 	--Climbs Awarded
-	["climbs"] = "獲得攀爬次數",
+	-- ["climbs"] = "獲得攀爬次數",
 	--Tokens Awarded
-	["tokens"] = "獲得代幣數量",
+	["tokens"] = "代幣數量",
 	--Your Current Rank
 	["rank"] = "依家嘅等級",
 
@@ -1570,30 +1570,30 @@ module.gui.gameover.results = {
 	--Your Overall Rank
 	["role"] = "總體等級",
 	--Classic Tower Record
-	["classic"] = "普通塔紀錄",
+	-- ["classic"] = "普通塔紀錄",
 	--Pro Tower Record	
-	["pro"] = "高級塔紀錄",
+	-- ["pro"] = "高級塔紀錄",
 	--Infinite Tower Record	
-	["infinite"] = "無限塔紀錄",
+	-- ["infinite"] = "無限塔紀錄",
 	--Custom Tower Record
-	["custom"] = "自訂塔紀錄", --this will show in custom tower, but it will always be N/A, as custom tower does not keep records
+	-- ["custom"] = "自訂塔紀錄", --this will show in custom tower, but it will always be N/A, as custom tower does not keep records
 	--Classic Tower Record
-	["basic"] = "初級塔紀錄", --this will show in noVR tower, as they share the same record
+	-- ["basic"] = "初級塔紀錄", --this will show in noVR tower, as they share the same record
 
 	--%s Record
 	["cTime"] = "%s 紀錄", --%s will be replaced by the used class
 	--Levels Reached
-	["levels"] = "到倒樓層",
+	-- ["levels"] = "到倒樓層",
 	--%s Climbs
 	["cClimbs"]	= "%s 攀爬次數", --%s will be replaced by the used class
 	--Total Climbs
 	["tClimbs"] = "總攀爬次數",
 	--%s Tokens
-	["tTokens"] = "%s 代幣",	--%s will be replaced by the used class	(or multi)
+	-- ["tTokens"] = "%s 代幣",	--%s will be replaced by the used class	(or multi)
 	--Spells Used
-	["spells"] = "用咗幾多次咒語",	--amount
+	-- ["spells"] = "用咗幾多次咒語",	--amount
 	--Rank
-	["rRank"] = "排名",--if any
+	-- ["rRank"] = "排名",--if any
 	--END NEW
 
 }
@@ -2031,7 +2031,7 @@ module.gui.gameover.maxrank ={
 	["IT"] = "一世都會整蠱",
 	--"Destroy Everything!"
 	["ANNIHILATOR"] = "摧毀所有嘢!",
-	--"Enter the Nether Realm"
+	--"Enter the Aether Realm"
 	["AETHER"] = "進入異世界",
 	--"Spells are Overrated"
 	["DABSFORLIF"] = "咒語唔好玩",
@@ -3371,6 +3371,8 @@ module.gui.gameover.extras = {
 	["reflected"] = "比我出去!",
 	--END NEW
 	["new"] = "新等級 - %s",
+
+	["record"] = "新時間紀錄!",
 
 }
 
