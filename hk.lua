@@ -1564,7 +1564,8 @@ module.gui.gameover.results = {
 	--Climbs Awarded
 	-- ["climbs"] = "獲得攀爬次數",
 	--Tokens Awarded
-	["tokens"] = "代幣數量",
+	["tokens"] = "%s 代幣數量",
+	["multitokens"] = "多用途代幣數量",
 	--Your Current Rank
 	["rank"] = "依家嘅等級",
 
