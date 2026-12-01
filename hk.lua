@@ -317,7 +317,7 @@ module.gui.questions = {
 	--"Are you sure you want to join the race? You will be teleported to the bottom of the tower."
 	["raceconfirm"] = "你係咪想加入比賽? 你會被傳送到去座塔嘅最底.",
 	-- "Do you want to reset your record %s time in the %s?", --1st %s is alignment, 2nd is tower
-	["reset"] = "你係咪想重設 %s %s 嘅時間紀錄",
+	["reset"] = "你係咪想重設 %s %s 嘅時間紀錄?",
 
 	--new
 	--Do you want to gift %s Game Pass to another player?
@@ -2947,6 +2947,7 @@ module.serverfeedback = {
 	["failedgate"] = "分開樓梯失敗咗.",
 	["notwist"] = "依個樓梯冇被扭曲.",
 	["wrongmove"] = "唔可以喐樓梯出遊戲範圍.",
+	["wrongspiralmove"] = "螺旋形樓梯唔可以喐入遊戲範圍.",
 	["blockedmove"] = "唔可以喐樓梯, 目標交叉點喺被詛咒嘅.",
 	["lockedmove"] = "未可以喐樓梯, 阻住嘅樓梯鎖住咗.",
 	["normal"] = "依個樓梯係普通嘅.",
