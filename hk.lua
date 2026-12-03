@@ -2887,6 +2887,7 @@ module.serverfeedback = {
 	["noreflected"] = "你唔可以喺 Reflected 用依個咒語.",
 	["noflyarch"] = "你唔可以喺 Possessed, Hypnotized 或者 Reflected 用 Architect 去飛",
 	["noblackhole"] = "你唔可以喺 Possessed, Hypnotized 或者 Reflected 用 Black Hole 技能",
+	["noblackholeperm"] = "你唔可以喺 Possessed, Hypnotized 或者 Reflected 用 Black Hole 技能",
 	--end new
 	["regenused"] = "再生法力點已經用過一次.",
 
