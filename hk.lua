@@ -328,9 +328,13 @@ module.gui.questions = {
 	["confirm"] = "你肯定要送依個 %s 特權證比 %s?", --second %s is the chosen player
 	--You have received %s Game Pass, courtesy of %s!
 	["received"] = "你得到 %s 特權證, 由 %s 送出!",
+	['gotit'] = "你攞到 %s 特權證, 由 %s 比你",
+	['given'] = "%s 攞到 %s 特權證!",
 
 	--You need to complete at least %d climbs to be able to teleport to other towers.
 	["notenough"] = "你致少要有 %d 攀爬次數先可以傳送去其他樓梯塔.",
+	["failedjoin"] = "入唔到比賽.",
+	['noobteleport'] = "完成教學去轉樓梯塔!",
 	
 	--Gamepasses
 	["architect"] = "Architect",
@@ -893,7 +897,7 @@ module.spells.descriptions = {
 	["glitch"] = "依個咒語會故障樓梯, 隨機傳送你同個樓梯去另一個同層嘅地方. 如果你係喺頂層, 等級上升到 ZERO 去傳送個樓梯去終點球隔離.",
 
 	--It allows you to cast as many Upwards Escalators as you like for one minute. If there are blocking un-cursed stairs above, they will be demolished.
-	["hack"] = timed .. "佢會比你一分鐘隨你鍾意用向上電梯咒語. 如果上面有阻住又唔係被詛咒嘅樓梯, 佢哋會被摧毀." .. string.format(timedExtra,RankData.HACKER[7].name,RankData.HACKER[3].name,"Hackers"),
+	["hack"] = timed .. "佢會比你一分鐘隨你鍾意用電梯咒語. 如果上面有阻住又唔係被詛咒嘅樓梯, 佢哋會被摧毀." .. string.format(timedExtra,RankData.HACKER[7].name,RankData.HACKER[3].name,"Hackers"),
 	--the Hacker Rig. Stairs, once triggered it will teleport player and stairs to a different spot on the same level. Only one player will be teleported. Rank up to REAPER to have an option to walk on Hacker Rigs without triggering them.
 	["hackerrigevent"] = rig .. "Hacker Rig. 一觸發 Hacker Rig 會傳送你同個樓梯去另一個同層嘅地方. 只有一個玩家會被傳送. 等級上升到 REAPER 去有一個選擇去唔觸發 Hacker Rigs.",
 	--Escalation
@@ -1040,8 +1044,8 @@ module.spells.descriptions = {
 	["createdual"] = "依個咒語會喺你同你隻鬼果到建立樓梯, 咁喺你隻鬼附近嘅玩家可以用果啲樓梯. 等級上升到 SKELETON 去可以隻鬼唔洗理被詛咒嘅樓梯同交叉點. 等級上升到 LICH to 去摧毀阻住又阻住嘅樓梯.",
 	--This spell will copy any stairs from ghost platform to yours and vice-versa. Stairs will be copied in mirrored fashion. Copied stairs will always be normal. Rank up to REVENANT for this spell to remove curses if it needs to.
 	["copyplatform"] = "依個咒語會複製任何喺你隻鬼個平台啲樓梯去你個平台到, 又複製任何喺你個平台啲樓梯去你隻鬼個平台到. 複製樓梯會反轉同會係普通. 等級上升到 REVENANT 去整走被詛咒嘅樓梯同交叉點.",
-	--This spell will create a rotating link between Yours and any diagonal platform of Your choice. Your ghost will also create a link in the opposite direction. Necromancer links will spin when a player jumps on them.
-	["soulbridge"] = "依個咒語會喺你嘅平台同你揀嘅打斜平台建立一條會旋轉嘅連結. 你隻鬼都會建一條反方向嘅連結. Necromancer 連結會喺一個玩家跳先會轉.",
+	--This spell will create a diagonal bridge between platforms, that will last a minute. Your ghost will also create a bridge in the opposite direction, except for the middle of the tower. Necromancer bridges will spin when a player jumps on them.
+	["soulbridge"] = "依個咒語會喺平台之間打斜建立一條連結, 佢會維持一分鐘. 你隻鬼都會建一條反方向嘅連結, 除在喺樓梯塔中間. Necromancer 連結會喺一個玩家跳先會轉.",
 	--This spell will remove soul from above stairs and stairs above your ghost. If there are no stairs above your ghost, they will be created. Such stairs can be walked through and walked on, but will fade away after two minutes.
 	["undeadabove"] = "依個咒語會移除你同你隻鬼上面樓梯嘅靈魂. 如果你隻鬼上面冇樓梯, 佢哋會自己生成. 依種樓梯係可以穿過去同行上去, 但會喺2分鐘後消失.",
 	--Use this spell to create a 'revival' point where your ghost is. If you ever fall below such point, you will be teleported there. Revival point will be removed after use, completed climb or when you cast another one. Chameleon morph will also remove the point. Rank up to ACOLYTE to bring the Orb to this point, if you cast it on the top level.
@@ -2878,6 +2882,36 @@ module.serverfeedback = {
 	--this part will not put the original text
 	--failed spell (local)
 
+	--from localfeedback
+	--["cancel"] = "Cancel other spell first!", --removed
+	-- ["nomana"] = "唔夠法力點!",
+	-- ["notokens"] = "唔夠代幣!",
+	-- ["unlocked"] = "咒語解鎖咗!",
+	["maxmana"] = "你已經滿咗法力點!",
+	["nopurchase"] = "你唔需要喺教學買法力點!",
+	["notinbasic"] = "唔可以喺初級塔到用突發事件咒語",
+	--NEW 
+	["limitset"] = "你開咗法力點限制 - 阻止咗你去買.", --for refill mana
+	["hasarchitect"] = "你已經有 Architect 特權證!",
+	--END NEW
+	["haschameleon"] = "你已經有 Chameleon 特權證!",
+	["hasspectre"] = "你已經有 Spectre 特權證!",
+	["hasmana"] = "你已經有 Bigger Storage 特權證!",
+	["nomuggle"] = "你以為 Muggle 有一啲隱藏嘅超級咒語, 但係佢係冇架.",
+	["nonone"] = "你以為 None 有一啲隱藏嘅超級咒語, 但係佢係冇架.",
+	["nounlocks"] = "開曬全部基本咒語去用超級咒語!",
+	["onetoken"] = "你攞到一個 %s 咒語代幣!",
+	["moretokens"] = "你攞到一啲 %s 咒語代幣!",
+	["music"] = "成功改到音樂.",
+	["nomusic"] = "音樂加載唔到.",
+	["noteleport"] = "傳送失敗!", 
+	["norefresh"] = "你未可以刷新.",
+
+	--NEW
+	["nounion"] = "你唔可以用鬼聯盟.",
+	--END NEW
+
+	--serverfeedback
 	["nomana"] = "唔夠法力點!",
 	["notokens"] = "唔夠代幣!",
 	["coolwait"] = "你依家唔可以用壟斷事件或者突發事件, 等一陣先.",
@@ -3009,6 +3043,7 @@ module.serverfeedback = {
 	["boosted"] = "加強部𨋢!",
 	["noboost"] = "冇得加強, 上面冇平台.",
 	["noupplatform"] = "冇得加強, 上面冇平台.",
+	["nospin"] = "你唔可以旋轉 Thief 螺旋形樓梯或繞道",
 
 	--mana overload
 	["overstarted"] = "你開咗法力過載!",
@@ -3071,7 +3106,6 @@ module.serverfeedback = {
 	["sent"] = "傳送咗你嘅訊息, 多謝.",
 
 	--NEW
-	['noobteleport'] = "完成教學去轉樓梯塔!",
 	--['noobmorph'] = "完成教學去可以變身!", deprecated
 	['noobnocode'] = "完成教學去用代碼!",
 	['noobchameleon'] = "完成教學去用 Chameleon!",
@@ -3079,8 +3113,6 @@ module.serverfeedback = {
 	--GIFTING
 	['notingame'] = "果個玩家離開咗遊戲, 你唔可以比個特權證!",
 	['alreadyowns'] = "果個玩家已經有果個特權證.",
-	['gotit'] = "你攞到 %s 特權證, 由 %s 比你",
-	['given'] = "%s 攞到 %s 特權證!",
 	--END NEW
 
 	--custom tower feedbacks
@@ -3166,38 +3198,7 @@ module.serverbroadcast = {
 
 }
 
-module.localfeedback = {
-
-	--["cancel"] = "Cancel other spell first!", --removed
-	["nomana"] = "唔夠法力點!",
-	["notokens"] = "唔夠代幣!",
-	["unlocked"] = "咒語解鎖咗!",
-	["maxmana"] = "你已經滿咗法力點!",
-	["nopurchase"] = "你唔需要喺教學買法力點!",
-	["notinbasic"] = "唔可以喺初級塔到用突發事件咒語",
-	--NEW 
-	["limitset"] = "你開咗法力點限制 - 阻止咗你去買.", --for refill mana
-	["hasarchitect"] = "你已經有 Architect 特權證!",
-	--END NEW
-	["haschameleon"] = "你已經有 Chameleon 特權證!",
-	["hasspectre"] = "你已經有 Spectre 特權證!",
-	["hasmana"] = "你已經有 Bigger Storage 特權證!",
-	["nomuggle"] = "你以為 Muggle 有一啲隱藏嘅超級咒語, 但係佢係冇架.",
-	["nonone"] = "你以為 None 有一啲隱藏嘅超級咒語, 但係佢係冇架.",
-	["nounlocks"] = "開曬全部基本咒語去用超級咒語!",
-	["onetoken"] = "你攞到一個 %s 咒語代幣!",
-	["moretokens"] = "你攞到一啲 %s 咒語代幣!",
-	["music"] = "成功改到音樂.",
-	["nomusic"] = "音樂加載唔到.",
-	["noteleport"] = "傳送失敗!", 
-	["norefresh"] = "你未可以刷新.",
-
-	--NEW
-	["failedjoin"] = "入唔到比賽.",
-	["nounion"] = "你唔可以用鬼聯盟.",
-	--END NEW
-
-}
+-- module.localfeedback = {}
 
 
 --NEW (redone)
